@@ -96,7 +96,7 @@ const keyInformation = [
 const fundingOptions = [
   {
     title: "CPF",
-    text: "Mobilisable si l’action proposée et votre situation sont éligibles.",
+    text: "Mobilisable si l’action proposée et votre situation sont éligibles. Participation de 150 € à prévoir, sauf exonération.",
   },
   {
     title: "France Travail",

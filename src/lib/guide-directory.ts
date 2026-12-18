@@ -7,7 +7,7 @@ import {
 
 export type GuideDirectoryEntry = Pick<
   VerifiedGuide,
-  "slug" | "eyebrow" | "title" | "description" | "reviewedAtIso"
+  "slug" | "eyebrow" | "title" | "description" | "reviewedAtIso" | "updatedAtIso"
 >;
 
 export const pillarGuide: GuideDirectoryEntry = {

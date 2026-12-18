@@ -561,7 +561,7 @@ export const seoLandingPages: Record<string, SeoLandingPageData> = {
       },
       {
         q: "Puis-je financer la formation avec mon CPF ?",
-        a: "Selon vos droits accumulés, le CPF peut prendre en charge tout ou partie du coût. Nous vous aidons à vérifier vos droits et à monter un dossier cohérent.",
+        a: "Selon vos droits accumulés, le CPF peut prendre en charge tout ou partie du coût. Depuis le 1er avril 2026, une participation de 150 € reste à la charge du titulaire du CPF, sauf cas d’exonération. Nous vous aidons à vérifier vos droits et à monter un dossier cohérent.",
       },
       {
         q: "Qu’est-ce qu’un OPCO peut couvrir ?",

@@ -24,26 +24,6 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 /** Guides de référence à proposer sous chaque dossier du journal, pour relier les deux contenus. */
 const guidesBySlug: Record<string, readonly string[]> = {
-  "financer-formation-conducteur-bus": [
-    "financement-formation-conducteur-voyageurs",
-    "aif-france-travail-formation-conducteur",
-    "financement-opco-mobilites-formation-transport",
-  ],
-  "metier-avenir-recrute": [
-    "metier-conducteur-de-car-debouches",
-    "permis-d-conducteur-professionnel",
-    "faq-conducteur-de-voyageurs",
-  ],
-  "choisir-formation-conducteur-voyageurs": [
-    "certification-formation-conducteur-voyageurs",
-    "financement-formation-conducteur-voyageurs",
-    "devenir-conducteur-de-voyageurs",
-  ],
-  "reussir-entretien": [
-    "reussir-embauche-conducteur-car",
-    "reconversion-conducteur-voyageurs",
-    "metier-conducteur-de-car-debouches",
-  ],
   "preparer-prise-service-conducteur": [
     "metier-conducteur-de-car-debouches",
     "fimo-passage-a-la-route",
@@ -55,7 +35,10 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return getArticleSlugs().map((slug) => ({ slug }));
+  // Les dossiers intégrés à un guide (canonicalPath) sont redirigés : pas de page propre.
+  return getArticleSlugs()
+    .filter((slug) => !getArticleBySlug(slug)?.meta.canonicalPath)
+    .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

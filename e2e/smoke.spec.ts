@@ -1,5 +1,28 @@
 import { expect, test } from "@playwright/test";
 
+const mergedDossiers = [
+  {
+    from: "/journal/financer-formation-conducteur-bus",
+    to: "/financement-formation-conducteur-voyageurs",
+    dossierHeading: "Qui décide du financement ?",
+  },
+  {
+    from: "/journal/metier-avenir-recrute",
+    to: "/metier-conducteur-de-car-debouches",
+    dossierHeading: "Quel salaire pour un conducteur de bus ou de car ?",
+  },
+  {
+    from: "/journal/choisir-formation-conducteur-voyageurs",
+    to: "/certification-formation-conducteur-voyageurs",
+    dossierHeading: "3. Vérifier la fiche RNCP au jour de l'inscription",
+  },
+  {
+    from: "/journal/reussir-entretien",
+    to: "/reussir-embauche-conducteur-car",
+    dossierHeading: "Relire l'offre comme une fiche de contrôle",
+  },
+];
+
 test.describe("Parcours critiques", () => {
   test("accueil : titre principal et lien formation", async ({ page }) => {
     await page.goto("/");
@@ -380,6 +403,23 @@ test.describe("Parcours critiques", () => {
     expect(headers["permissions-policy"]).toContain("camera=()");
   });
 
+  test("dossiers fusionnés : redirection permanente et texte long sur le guide", async ({
+    page,
+    request,
+  }) => {
+    for (const merged of mergedDossiers) {
+      const response = await request.get(merged.from, { maxRedirects: 0 });
+      expect(response.status()).toBe(308);
+      expect(response.headers()["location"]).toBe(merged.to);
+
+      await page.goto(merged.to);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(page.getByRole("heading", { level: 2, name: merged.dossierHeading })).toBeVisible();
+      const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+      expect(schemas.join(" ")).toContain('"@type":"FAQPage"');
+    }
+  });
+
   test("publication : seuls les guides et articles vérifiés sont ouverts", async ({ request }) => {
     const financing = await request.get("/financement-formation-conducteur-voyageurs");
     const career = await request.get("/metier-conducteur-de-car-debouches");
@@ -460,13 +500,14 @@ test.describe("Parcours critiques", () => {
     const llms = await (await request.get("/llms.txt")).text();
 
     expect(sitemap).toContain("/journal/preparer-prise-service-conducteur");
-    expect(sitemap).toContain("/journal/choisir-formation-conducteur-voyageurs");
-    expect(sitemap).toContain("/journal/reussir-entretien");
     expect(sitemap).toContain("/devenir-conducteur-de-voyageurs");
     expect(sitemap).not.toContain("/journal/devenir-conducteur-bus-guide-complet");
-    expect(sitemap).toContain("/journal/financer-formation-conducteur-bus");
-    expect(sitemap).toContain("/journal/metier-avenir-recrute");
+    for (const merged of mergedDossiers) {
+      expect(sitemap).not.toContain(merged.from);
+      expect(llms).not.toContain(merged.from);
+    }
     expect(sitemap).toContain("/le-label");
+    expect(sitemap).toContain("/salaire-conducteur-de-bus");
     expect(sitemap).toContain("/formations/exploitant-regulateur");
     expect(sitemap).toContain("https://compagnondelaroute.com/");
     expect(sitemap).not.toContain("compagnon-de-la-route.fr");
@@ -516,8 +557,8 @@ test.describe("Parcours critiques", () => {
     expect(hasHorizontalOverflow).toBe(false);
 
     await page.goto("/guides");
-    await expect(page.getByText("15 ressources vérifiées", { exact: true })).toBeVisible();
-    await expect(page.locator('main a[href^="/"]:has(h2)')).toHaveCount(15);
+    await expect(page.getByText("16 ressources vérifiées", { exact: true })).toBeVisible();
+    await expect(page.locator('main a[href^="/"]:has(h2)')).toHaveCount(16);
   });
 
   test("lancement : les pages légales incomplètes restent hors index", async ({ request }) => {

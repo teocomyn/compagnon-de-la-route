@@ -257,6 +257,7 @@ export const seoClusterGuides = {
     title: "AIF France Travail : financer une formation de conducteur",
     description:
       "Projet validé, devis, espace personnel et décision : comprendre la demande d’AIF France Travail pour une formation de conducteur de voyageurs.",
+    updatedAtIso: "2026-12-18",
     summary: [
       "L’AIF peut compléter un financement existant ou couvrir des frais pédagogiques lorsqu’aucune autre solution ne suffit.",
       "Le projet de formation doit être cohérent avec le projet personnalisé d’accès à l’emploi.",
@@ -300,7 +301,7 @@ export const seoClusterGuides = {
       {
         title: "AIF, CPF, AFC et POEI : ne pas mélanger les démarches",
         paragraphs: [
-          "L’AIF répond à une demande individuelle. Le CPF mobilise les droits du titulaire sur une offre éligible. L’Action de formation conventionnée correspond à des places achetées par France Travail. La POEI prépare un candidat à une prise de poste identifiée avec un employeur.",
+          "L’AIF répond à une demande individuelle. Le CPF mobilise les droits du titulaire sur une offre éligible, avec une participation de 150 € depuis le 1er avril 2026, sauf cas d’exonération. L’Action de formation conventionnée correspond à des places achetées par France Travail. La POEI prépare un candidat à une prise de poste identifiée avec un employeur.",
           "Selon la situation, l’un de ces dispositifs peut être plus adapté qu’un autre. Le conseiller et le financeur doivent confirmer le montage retenu avant le démarrage.",
         ],
       },
@@ -323,6 +324,11 @@ export const seoClusterGuides = {
         url: "https://www.francetravail.fr/candidat/en-formation/mes-aides-financieres/laction-de-formation-conventionn.html",
         detail: "Places de formation achetées dans le cadre de marchés publics.",
       },
+      {
+        label: "Mon Compte Formation : participation financière et exonérations",
+        url: "https://www.moncompteformation.gouv.fr/espace-public/je-pense-ne-pas-etre-concerne-par-la-participation-financiere-obligatoire",
+        detail: "Montant de 150 € depuis le 1er avril 2026 et cas de dispense.",
+      },
     ],
     relatedLinks: [
       {
@@ -336,7 +342,7 @@ export const seoClusterGuides = {
         description: "Valider le métier avant de choisir et financer une formation.",
       },
       {
-        href: "/journal/choisir-formation-conducteur-voyageurs",
+        href: "/certification-formation-conducteur-voyageurs",
         label: "Vérifier une formation",
         description: "Les dix points à contrôler avant d’accepter un devis.",
       },
@@ -473,6 +479,7 @@ export const seoClusterGuides = {
     title: "Se reconvertir comme conducteur de voyageurs",
     description:
       "Tester le métier, vérifier l’aptitude, choisir une qualification et sécuriser le financement : une méthode réaliste pour préparer sa reconversion.",
+    updatedAtIso: "2026-12-18",
     summary: [
       "Une immersion permet de confronter le projet aux horaires, au service voyageurs et à l’environnement réel d’un exploitant.",
       "Le parcours dépend de l’âge, des permis, de l’aptitude médicale, des qualifications détenues et du poste visé.",
@@ -513,7 +520,7 @@ export const seoClusterGuides = {
       {
         title: "Financer selon son statut",
         paragraphs: [
-          "Un demandeur d’emploi peut examiner avec son conseiller les places conventionnées, le CPF, l’AIF ou une préparation à l’emploi. Un salarié qui souhaite changer de métier peut vérifier les conditions du projet de transition professionnelle et se faire accompagner par un conseiller en évolution professionnelle.",
+          "Un demandeur d’emploi peut examiner avec son conseiller les places conventionnées, le CPF, l’AIF ou une préparation à l’emploi. Avec le CPF, une participation de 150 € s’applique depuis le 1er avril 2026, sauf cas d’exonération. Un salarié qui souhaite changer de métier peut vérifier les conditions du projet de transition professionnelle et se faire accompagner par un conseiller en évolution professionnelle.",
           "Ces dispositifs sont soumis à des critères et à des décisions. Préparez le dossier tôt et n’interrompez pas votre contrat ou vos revenus sur la base d’un accord oral.",
         ],
       },
@@ -545,6 +552,11 @@ export const seoClusterGuides = {
         label: "Onisep : conducteur de bus ou d’autocar",
         url: "https://www.onisep.fr/ressources/univers-metier/metiers/conducteur-conductrice-de-bus-ou-d-autocar",
         detail: "Missions, qualités et conditions générales d’exercice.",
+      },
+      {
+        label: "Mon Compte Formation : participation financière et exonérations",
+        url: "https://www.moncompteformation.gouv.fr/espace-public/je-pense-ne-pas-etre-concerne-par-la-participation-financiere-obligatoire",
+        detail: "Montant de 150 € depuis le 1er avril 2026 et cas de dispense.",
       },
     ],
     relatedLinks: [

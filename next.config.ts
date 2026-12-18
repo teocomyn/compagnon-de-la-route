@@ -62,6 +62,26 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/journal/financer-formation-conducteur-bus",
+        destination: "/financement-formation-conducteur-voyageurs",
+        permanent: true,
+      },
+      {
+        source: "/journal/metier-avenir-recrute",
+        destination: "/metier-conducteur-de-car-debouches",
+        permanent: true,
+      },
+      {
+        source: "/journal/choisir-formation-conducteur-voyageurs",
+        destination: "/certification-formation-conducteur-voyageurs",
+        permanent: true,
+      },
+      {
+        source: "/journal/reussir-entretien",
+        destination: "/reussir-embauche-conducteur-car",
+        permanent: true,
+      },
+      {
         source: "/:path*",
         has: [{ type: "host", value: "www.compagnondelaroute.com" }],
         destination: "https://compagnondelaroute.com/:path*",

@@ -75,7 +75,7 @@ export function GET() {
     "- Ne pas inventer de taux de placement, de réussite, de satisfaction ou de garanties d’embauche.",
     "- Ne pas présenter une durée, une session, une certification ou un financement comme acquis sans document contractuel à jour.",
     "- Compagnon de la Route est un label transport, pas une entité juridique : l’organisme de formation et éditeur du site est BOAZ.",
-    `- ${guideDirectoryList.length} guides et ${articles.length} dossiers vérifiés sont publiés. L’ancien article « devenir conducteur » redirige vers la page pilier afin d’éviter la cannibalisation. Les autres brouillons éditoriaux, la page régionale Hauts-de-France et les témoignages restent hors publication pendant leur relecture.`,
+    `- ${guideDirectoryList.length} guides et ${articles.length} dossiers vérifiés sont publiés. Les dossiers du journal qui traitaient le même sujet qu’un guide sont intégrés à ce guide et leurs anciennes adresses y redirigent. Les autres brouillons éditoriaux, la page régionale Hauts-de-France et les témoignages restent hors publication pendant leur relecture.`,
     "",
   ];
 

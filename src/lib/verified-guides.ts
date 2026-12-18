@@ -18,6 +18,10 @@ export type VerifiedGuide = {
   description: string;
   /** Les sections sont des questions : elles alimentent aussi le schéma FAQPage. */
   faqFromSections?: boolean;
+  /** Dossier long (content/articles/<slug>.mdx) affiché comme corps du guide. */
+  dossierSlug?: string;
+  /** Date de la dernière modification du contenu, quand elle suit la relecture des sources. */
+  updatedAtIso?: string;
   summary: readonly string[];
   sections: readonly {
     title: string;
@@ -51,82 +55,15 @@ export const verifiedGuides = {
     eyebrow: "Guide financement",
     title: "Financer une formation de conducteur de voyageurs",
     description:
-      "CPF, France Travail, employeur ou OPCO : les pistes à vérifier et les justificatifs à obtenir avant de commencer une formation.",
+      "Conducteur de bus ou de car : CPF, France Travail, employeur ou OPCO, les pistes à vérifier et les justificatifs à obtenir avant de commencer.",
     summary: [
-      "L’éligibilité et le montant mobilisable se vérifient sur les services officiels, pour une offre de formation précise.",
+      "L’éligibilité et le montant mobilisable se vérifient sur les services officiels, pour une offre de formation précise. Avec le CPF, une participation de 150 € reste à payer, sauf exonération.",
       "Une demande d’AIF est étudiée par France Travail au regard du projet de retour à l’emploi ; elle peut être acceptée ou refusée.",
       "Une prise en charge n’est acquise qu’après confirmation écrite du financeur.",
     ],
-    sections: [
-      {
-        title: "Commencer par votre situation",
-        paragraphs: [
-          "Le bon parcours de financement dépend de votre statut au moment de la demande : salarié, demandeur d’emploi, employeur à l’initiative du projet ou autre situation. Avant de déposer un dossier, demandez une fiche programme et un devis portant exactement le même intitulé, les mêmes dates et le même objectif de certification.",
-        ],
-        bullets: [
-          "Salarié : consulter ses droits CPF et échanger avec l’employeur lorsque la formation se déroule sur le temps de travail ou qu’un abondement est envisagé.",
-          "Demandeur d’emploi : présenter le projet au conseiller France Travail avant de valider un devis ou de commencer la formation.",
-          "Projet porté par l’entreprise : demander au service RH ou à l’employeur de vérifier les règles applicables auprès de son opérateur de compétences.",
-        ],
-      },
-      {
-        title: "CPF : vérifier l’offre, pas seulement le métier",
-        paragraphs: [
-          "Le CPF ne finance pas automatiquement toute formation liée au transport. Les droits disponibles, l’éligibilité de l’action et les éventuelles règles de participation se contrôlent dans l’espace officiel Mon Compte Formation. Pour le groupe lourd, Service Public rappelle aussi que le permis doit contribuer au projet professionnel et que le titulaire ne doit pas faire l’objet d’une suspension ou d’une interdiction de demander un permis.",
-          "Ne communiquez jamais vos identifiants FranceConnect ou Mon Compte Formation à un organisme. Vous restez maître de votre compte et de la validation du dossier.",
-        ],
-      },
-      {
-        title: "France Travail et l’AIF",
-        paragraphs: [
-          "L’Aide individuelle à la formation peut compléter d’autres financements ou, dans certains cas, couvrir les frais pédagogiques. France Travail précise toutefois que la formation doit être cohérente avec le projet personnalisé d’accès à l’emploi. Le conseiller étudie le devis puis accepte ou refuse la demande.",
-          "Un échange avec le conseiller et la transmission du devis ne valent donc pas accord. Attendez la décision visible dans votre espace personnel avant tout engagement financier.",
-        ],
-      },
-      {
-        title: "Employeur, OPCO et autres abondements",
-        paragraphs: [
-          "Service Public cite notamment l’employeur et l’OPCO parmi les acteurs susceptibles de compléter un financement. Les règles varient selon l’entreprise, la branche, le dispositif et les budgets disponibles. L’organisme de formation peut fournir les pièces du dossier, mais seul le financeur confirme la prise en charge.",
-        ],
-      },
-      {
-        title: "Les trois pistes en un coup d’œil",
-        paragraphs: [
-          "Ce tableau reprend les trois pistes décrites ci-dessus : qui décide de la prise en charge et ce qu’il faut vérifier avant de s’engager.",
-        ],
-        table: {
-          caption: "Qui décide du financement et que vérifier, selon la piste",
-          headers: ["Piste", "Qui décide", "À vérifier avant de s’engager"],
-          rows: [
-            [
-              "CPF",
-              "Le titulaire, depuis son espace Mon Compte Formation",
-              "Droits disponibles, éligibilité de l’action et éventuelles règles de participation",
-            ],
-            [
-              "AIF France Travail",
-              "Le conseiller France Travail, qui accepte ou refuse la demande",
-              "Cohérence avec le projet personnalisé d’accès à l’emploi et décision visible dans l’espace personnel",
-            ],
-            [
-              "Employeur et OPCO",
-              "Le financeur, qui seul confirme la prise en charge",
-              "Règles de l’entreprise, de la branche, du dispositif et budgets disponibles",
-            ],
-          ],
-        },
-      },
-      {
-        title: "La vérification finale avant inscription",
-        bullets: [
-          "Comparer le devis, la convention ou le contrat et la fiche programme.",
-          "Vérifier l’intitulé et le code de la certification lorsqu’une certification est annoncée.",
-          "Obtenir le montant pris en charge, le reste éventuel et les frais annexes par écrit.",
-          "Contrôler les dates, le lieu, les prérequis et les conditions d’annulation.",
-          "Ne pas commencer la formation sur la base d’une promesse orale de financement.",
-        ],
-      },
-    ],
+    dossierSlug: "financer-formation-conducteur-bus",
+    updatedAtIso: "2026-12-18",
+    sections: [],
     notice:
       "Compagnon de la Route étudie les possibilités avec le candidat, sans garantir l’acceptation d’un financement ni l’absence de reste à charge.",
     sources: [
@@ -145,6 +82,26 @@ export const verifiedGuides = {
         url: "https://www.moncompteformation.gouv.fr/",
         detail: "Consultation des droits et recherche d’une offre éligible.",
       },
+      {
+        label: "France Travail : comment financer ma formation",
+        url: "https://www.francetravail.fr/candidat/en-formation/mes-aides-financieres/jai-repere-des-formations-intere.html",
+        detail: "Financeurs et familles de dispositifs.",
+      },
+      {
+        label: "Mon Compte Formation : projet de loi de finances 2027",
+        url: "https://www.moncompteformation.gouv.fr/espace-public/evolution-des-regles-dutilisation-du-cpf-compter-du-2-octobre-2026",
+        detail: "Évolution envisagée de la participation au 2 octobre 2026.",
+      },
+      {
+        label: "Ministère du Travail : Qualiopi",
+        url: "https://travail-emploi.gouv.fr/qualiopi-marque-de-certification-qualite-des-prestataires-de-formation",
+        detail: "Portée de la certification qualité et accès aux fonds publics ou mutualisés.",
+      },
+      {
+        label: "Mon Compte Formation : participation financière et exonérations",
+        url: "https://www.moncompteformation.gouv.fr/espace-public/je-pense-ne-pas-etre-concerne-par-la-participation-financiere-obligatoire",
+        detail: "Montant de 150 € depuis le 1er avril 2026 et cas de dispense.",
+      },
     ],
     reviewedAt: "25 août 2026",
   },
@@ -159,51 +116,9 @@ export const verifiedGuides = {
       "Les postes existent sur des lignes urbaines, interurbaines, scolaires, des navettes, du transport à la demande ou du tourisme.",
       "Les besoins réels, horaires et contrats varient selon le territoire et l’employeur ; une formation ne garantit pas une embauche.",
     ],
-    sections: [
-      {
-        title: "Un métier de conduite et de service",
-        paragraphs: [
-          "La fiche officielle du titre professionnel décrit une mission centrale : transporter les voyageurs dans des conditions optimales de sécurité et de confort. Le conducteur contrôle le véhicule et les documents obligatoires, accueille et renseigne la clientèle, applique les consignes d’exploitation et réagit selon les procédures en cas d’incident.",
-          "La ponctualité, le calme, l’attention et la qualité de la relation avec les passagers sont aussi importants que la maîtrise du véhicule.",
-        ],
-      },
-      {
-        title: "Des environnements de travail variés",
-        bullets: [
-          "Lignes régulières urbaines ou interurbaines.",
-          "Transport scolaire et services en période scolaire.",
-          "Navettes de gare, d’aéroport ou d’entreprise.",
-          "Transport à la demande et accompagnement de personnes à mobilité réduite.",
-          "Services occasionnels, tourisme ou grand tourisme selon les qualifications et l’employeur.",
-        ],
-        paragraphs: [
-          "Ces activités n’impliquent ni les mêmes horaires, ni les mêmes amplitudes, ni le même type de contrat. Il faut donc examiner une offre d’emploi concrète plutôt que se fier à une présentation générale du secteur.",
-        ],
-      },
-      {
-        title: "Horaires et conditions à regarder en face",
-        paragraphs: [
-          "France Compétences indique que l’activité peut s’exercer de jour comme de nuit, les week-ends ou jours fériés, parfois en plusieurs vacations dans une même journée. Selon le service, des nuits hors domicile sont possibles. Les temps de conduite, de pause et de repos sont réglementés, mais l’organisation quotidienne dépend du poste.",
-          "Avant de candidater, demandez l’amplitude, les coupures, le lieu de prise de service, le volume horaire, le type de véhicule et la part de relation clientèle.",
-        ],
-      },
-      {
-        title: "Débouchés et évolutions possibles",
-        paragraphs: [
-          "La fiche RNCP mentionne des emplois de conducteur d’autobus ou d’autocar, conducteur en période scolaire, conducteur de navette, conducteur accompagnateur, machiniste-receveur ou conducteur-receveur. Elle cite aussi des évolutions vers l’exploitation, le commercial, le contrôle, le tutorat, la formation ou l’encadrement d’équipe.",
-          "Ces perspectives restent conditionnées par l’expérience, les habilitations, les recrutements locaux et les critères propres à chaque employeur.",
-        ],
-      },
-      {
-        title: "Tester la réalité du marché près de chez vous",
-        bullets: [
-          "Consulter les offres France Travail avec le code ROME N4103 et plusieurs rayons géographiques.",
-          "Comparer temps plein, temps partiel, services scolaires et lignes régulières.",
-          "Utiliser l’enquête Besoins en main-d’œuvre pour observer les projets de recrutement par bassin.",
-          "Échanger directement avec des exploitants sur leurs prérequis et leurs prochaines campagnes.",
-        ],
-      },
-    ],
+    dossierSlug: "metier-avenir-recrute",
+    updatedAtIso: "2026-12-18",
+    sections: [],
     notice:
       "Les débouchés présentés décrivent le métier au niveau national. Ils ne constituent ni une offre d’emploi ni une garantie de recrutement à l’issue d’un parcours.",
     sources: [
@@ -222,23 +137,34 @@ export const verifiedGuides = {
         url: "https://statistiques.francetravail.org/bmo",
         detail: "Exploration des projets de recrutement par métier et par territoire.",
       },
+      {
+        label: "France Travail : fiche ROME N4103",
+        url: "https://www.francetravail.fr/files/live/sites/grand-est/files/20190318_N4103.pdf",
+        detail: "Appellations et accès au métier.",
+      },
+      {
+        label: "Ministère chargé des Transports : formation des conducteurs",
+        url: "https://www.ecologie.gouv.fr/politiques-publiques/formation-conducteurs-du-transport-routier",
+        detail: "Qualification initiale et formation continue.",
+      },
     ],
     reviewedAt: "25 août 2026",
   },
   license: {
     slug: "permis-d-conducteur-professionnel",
     eyebrow: "Guide permis D",
-    title: "Permis D et conduite professionnelle de voyageurs",
+    title: "Permis bus (permis D) : âge, visite médicale et épreuves",
     description:
-      "Véhicules autorisés, âge, visite médicale, épreuves et qualifications complémentaires : comprendre le rôle exact du permis D.",
+      "Permis bus ou car (catégorie D) : véhicules autorisés, âge, visite médicale, épreuves et qualifications à ajouter avant de conduire des voyageurs.",
+    updatedAtIso: "2026-12-18",
     summary: [
-      "Le permis D autorise la conduite d’un véhicule de transport de personnes comportant plus de neuf places assises, conducteur compris.",
+      "Le permis D, souvent appelé « permis bus » ou « permis car », autorise la conduite d’un véhicule de transport de personnes comportant plus de neuf places assises, conducteur compris.",
       "L’âge minimal est en principe de 24 ans, avec des exceptions dans le cadre de certaines formations professionnelles de conducteur.",
       "Le permis D seul ne résume pas toutes les conditions d’exercice professionnel : qualification initiale, FCO et aptitude médicale doivent aussi être vérifiées.",
     ],
     sections: [
       {
-        title: "Ce que permet le permis D",
+        title: "Ce que permet le permis bus (catégorie D)",
         paragraphs: [
           "Service Public indique que le permis D concerne les véhicules affectés au transport de personnes comportant plus de neuf places assises, conducteur compris. Il permet également de tracter une remorque dont le poids total autorisé en charge ne dépasse pas 750 kg. Au-delà, la catégorie DE peut être nécessaire.",
           "Cette catégorie de permis est une autorisation de conduite. Elle ne constitue pas, à elle seule, une qualification professionnelle complète pour exercer comme conducteur de voyageurs.",
@@ -300,9 +226,10 @@ export const verifiedGuides = {
   fimo: {
     slug: "fimo-passage-a-la-route",
     eyebrow: "Guide FIMO voyageurs",
-    title: "FIMO voyageurs, FCO et passage à la conduite professionnelle",
+    title: "FIMO voyageur : durée, programme, FCO et passerelle",
     description:
-      "Rôle de la FIMO, durée réglementaire, programme, renouvellement FCO et points à contrôler avant une prise de poste.",
+      "FIMO voyageur : rôle, durée de 140 heures, programme, renouvellement FCO et points à contrôler avant une prise de poste.",
+    updatedAtIso: "2026-12-18",
     summary: [
       "La FIMO est une voie de qualification initiale accélérée distincte du permis de conduire.",
       "La FIMO voyageurs dure 140 heures et comprend conduite, réglementations, sécurité, santé et qualité de service.",
@@ -421,6 +348,7 @@ export const verifiedGuides = {
     title: "FAQ du futur conducteur de voyageurs",
     description:
       "Réponses vérifiées aux questions essentielles sur le permis D, la FIMO, le titre professionnel, le financement et l’accès à l’emploi.",
+    updatedAtIso: "2026-12-18",
     summary: [
       "Le permis, la qualification professionnelle et l’aptitude médicale sont des éléments distincts à maintenir à jour.",
       "Le contenu contractuel du parcours doit préciser la certification, les dates, la durée, le prix et les prérequis.",
@@ -460,7 +388,7 @@ export const verifiedGuides = {
       {
         title: "La formation peut-elle être financée par le CPF ou France Travail ?",
         paragraphs: [
-          "C’est possible selon l’offre, le statut et le projet, mais jamais automatique. L’éligibilité et les droits se vérifient sur Mon Compte Formation. Une demande d’AIF est étudiée par France Travail au regard du projet de retour à l’emploi et peut être acceptée ou refusée.",
+          "C’est possible selon l’offre, le statut et le projet, mais jamais automatique. L’éligibilité et les droits se vérifient sur Mon Compte Formation. Depuis le 1er avril 2026, une participation de 150 € reste à la charge du titulaire du CPF, sauf cas d’exonération. Une demande d’AIF est étudiée par France Travail au regard du projet de retour à l’emploi et peut être acceptée ou refusée.",
         ],
       },
       {
@@ -508,6 +436,11 @@ export const verifiedGuides = {
         label: "France Travail : Aide individuelle à la formation",
         url: "https://www.francetravail.fr/candidat/en-formation/mes-aides-financieres/laide-individuelle-a-la-formatio.html",
         detail: "Conditions d’étude d’une demande AIF.",
+      },
+      {
+        label: "Mon Compte Formation : participation financière et exonérations",
+        url: "https://www.moncompteformation.gouv.fr/espace-public/je-pense-ne-pas-etre-concerne-par-la-participation-financiere-obligatoire",
+        detail: "Montant de 150 € depuis le 1er avril 2026 et cas de dispense.",
       },
     ],
     reviewedAt: "25 août 2026",
@@ -673,7 +606,8 @@ export const verifiedGuides = {
   hiring: {
     slug: "reussir-embauche-conducteur-car",
     eyebrow: "Guide candidature",
-    title: "Préparer son recrutement comme conducteur de car",
+    title: "Recrutement de conducteur de car ou de bus : réussir l’entretien",
+    metaTitle: "Recrutement conducteur de bus : réussir son entretien",
     description:
       "Documents, compétences, entretien et questions sur le poste : une méthode concrète pour candidater sans promesse d’embauche.",
     summary: [
@@ -681,59 +615,9 @@ export const verifiedGuides = {
       "Sécurité, ponctualité, calme et relation voyageurs doivent être illustrés par des exemples concrets.",
       "Le candidat doit aussi vérifier les horaires, le contrat, le dépôt et le type de service avant d’accepter.",
     ],
-    sections: [
-      {
-        title: "Cibler un poste précis",
-        paragraphs: [
-          "Le code ROME N4103 couvre plusieurs environnements : lignes urbaines ou interurbaines, scolaire, navettes, transport à la demande et tourisme. Une candidature générique ne permet pas de montrer que les contraintes du poste ont été comprises.",
-          "Commencez par comparer votre situation aux critères objectifs de l’offre : permis, qualification, FCO, visite médicale, lieu de prise de service, horaires et expérience éventuellement demandée.",
-        ],
-      },
-      {
-        title: "Préparer un dossier vérifiable",
-        bullets: [
-          "CV à jour, centré sur les compétences utiles au poste.",
-          "Catégories de permis et dates de validité clairement indiquées.",
-          "Carte de qualification, FCO et échéance du contrôle médical disponibles.",
-          "Certifications ou attestations présentées avec leur intitulé exact.",
-          "Disponibilités et mobilité décrites sans exagération.",
-        ],
-      },
-      {
-        title: "Transformer son expérience en preuves",
-        paragraphs: [
-          "France Travail recommande d’identifier les savoir-faire, les savoirs et les savoir-être puis de les illustrer. Une expérience dans l’accueil, la sécurité, le service, la gestion d’un conflit ou le respect de procédures peut être pertinente même si elle vient d’un autre secteur.",
-          "Préparez deux ou trois situations courtes : le contexte, ce que vous deviez faire, votre action et le résultat. Restez factuel et n’inventez jamais une expérience de conduite ou une qualification.",
-        ],
-      },
-      {
-        title: "Les thèmes probables de l’entretien",
-        bullets: [
-          "Motivation pour le transport de voyageurs et compréhension du service visé.",
-          "Réaction face à un retard, un incident, un conflit ou un voyageur en difficulté.",
-          "Organisation personnelle face aux horaires décalés ou aux coupures.",
-          "Contrôles de sécurité et comportement attendu avant le départ.",
-          "Qualité de l’accueil, de l’information et du compte rendu à l’exploitation.",
-        ],
-      },
-      {
-        title: "Les questions que le candidat doit poser",
-        bullets: [
-          "Quel type de service et quel volume horaire sont prévus ?",
-          "Où se situe le dépôt et à quelle heure commence réellement la prise de service ?",
-          "Le poste comporte-t-il des coupures, week-ends, nuits ou découchés ?",
-          "Quelles formations internes et quel accompagnement sont prévus à l’intégration ?",
-          "Quelles sont les étapes restantes avant une proposition de contrat écrite ?",
-        ],
-      },
-      {
-        title: "Vérifier le marché sans confondre besoin et garantie",
-        paragraphs: [
-          "Le portail Transports et mobilités de France Travail, les offres associées au code N4103 et l’enquête Besoins en main-d’œuvre permettent d’observer les recrutements. Les résultats varient par territoire et dans le temps.",
-          "Une offre publiée, un entretien ou une mise en relation ne garantissent pas une embauche. Seule une proposition contractuelle écrite précise le poste, la rémunération, le temps de travail et la date d’entrée.",
-        ],
-      },
-    ],
+    dossierSlug: "reussir-entretien",
+    updatedAtIso: "2026-12-18",
+    sections: [],
     notice:
       "Compagnon de la Route peut préparer et accompagner une candidature, mais ne décide pas du recrutement et ne garantit aucun contrat de travail.",
     sources: [
@@ -757,60 +641,29 @@ export const verifiedGuides = {
         url: "https://www.francetravail.fr/candidat/vos-recherches/preparer-votre-candidature/entretien/entretien-embauche-pose-question.html",
         detail: "Préparation de l’entretien et clarification des conditions du poste.",
       },
+      {
+        label: "France Travail : préparer un entretien de recrutement",
+        url: "https://www.francetravail.fr/candidat/vos-recherches/preparer-votre-candidature/entretien/entretien-de-recrutement--rendez.html",
+        detail: "Préparation et réponses factuelles.",
+      },
     ],
     reviewedAt: "25 août 2026",
   },
   certification: {
     slug: "certification-formation-conducteur-voyageurs",
     eyebrow: "Guide certification",
-    title: "Vérifier une certification de conducteur de voyageurs",
+    title: "Choisir sa formation de conducteur de voyageurs : 10 vérifications",
+    metaTitle: "Choisir sa formation de conducteur : 10 vérifications",
     description:
-      "RNCP, titre professionnel, Qualiopi et numéro de déclaration d’activité : comprendre ce que chaque référence prouve réellement.",
+      "Certification RNCP, Qualiopi, programme, financement et contrat : les pièces à contrôler avant de s’inscrire à une formation de conducteur.",
     summary: [
       "Le code RNCP, son statut et sa date d’échéance doivent être contrôlés sur France Compétences.",
       "Qualiopi atteste la qualité des processus de l’organisme dans le périmètre certifié ; elle ne délivre pas le titre professionnel.",
       "Un numéro de déclaration d’activité identifie un organisme déclaré, mais ne constitue pas un agrément de l’organisme ou de ses formations.",
     ],
-    sections: [
-      {
-        title: "Le RNCP identifie la certification",
-        paragraphs: [
-          "Le Répertoire national des certifications professionnelles permet de vérifier l’intitulé, le niveau, le certificateur, les compétences visées, les voies d’accès et la période de validité d’une certification. Si un programme annonce un titre professionnel, son code RNCP doit apparaître sans ambiguïté dans les documents remis avant inscription.",
-          "Au 25 août 2026, la fiche active du titre professionnel « Conducteur de transport en commun sur route » est RNCP37878, niveau 3, avec une échéance d’enregistrement indiquée au 7 juin 2028. Cette référence peut évoluer : contrôlez toujours la fiche au moment de signer.",
-        ],
-      },
-      {
-        title: "Ce que dit la fiche RNCP37878",
-        paragraphs: [
-          "La fiche décrit une certification composée d’une seule unité constitutive et précise qu’elle ne permet pas, à ce jour, la délivrance d’une certification partielle. Elle détaille également les modalités d’évaluation et les voies d’accès possibles.",
-          "Un organisme peut préparer à une certification sans être lui-même le certificateur. Demandez donc qui organise la session d’examen, sous quelle habilitation et quel document sera remis en cas de réussite.",
-        ],
-      },
-      {
-        title: "Qualiopi ne remplace pas le RNCP",
-        paragraphs: [
-          "Le ministère du Travail présente Qualiopi comme une certification de la qualité des processus mis en œuvre par les prestataires. Elle est requise pour accéder à certains fonds publics ou mutualisés dans le périmètre concerné.",
-          "Qualiopi ne signifie pas qu’une formation précise est automatiquement éligible au CPF, financée, ni que le candidat obtiendra une certification ou un emploi.",
-        ],
-      },
-      {
-        title: "Le numéro de déclaration d’activité",
-        paragraphs: [
-          "Le NDA doit figurer sur les conventions, contrats, devis ou factures de l’organisme. Service Public précise que ce numéro d’enregistrement ne constitue en aucun cas un agrément de l’organisme ou des formations qu’il dispense.",
-        ],
-      },
-      {
-        title: "Les six éléments à exiger avant de signer",
-        bullets: [
-          "L’intitulé exact et le code RNCP de la certification éventuellement préparée.",
-          "Le statut actif de la fiche et sa date d’échéance.",
-          "Le nom du certificateur et, si nécessaire, l’habilitation du centre préparateur.",
-          "Les prérequis, la durée, les dates, le lieu et les modalités d’évaluation.",
-          "Le résultat remis en cas de réussite et les conséquences d’un échec partiel ou total.",
-          "Le prix, le financement confirmé et les conditions d’annulation.",
-        ],
-      },
-    ],
+    dossierSlug: "choisir-formation-conducteur-voyageurs",
+    updatedAtIso: "2026-12-18",
+    sections: [],
     notice:
       "La certification effectivement visée par un parcours Compagnon de la Route est confirmée dans la fiche programme et les documents contractuels à jour, avant inscription.",
     sources: [
@@ -829,8 +682,150 @@ export const verifiedGuides = {
         url: "https://entreprendre.service-public.gouv.fr/vosdroits/F19087",
         detail: "Portée du numéro de déclaration d’activité d’un organisme de formation.",
       },
+      {
+        label: "Service Public : Permis D",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2844",
+        detail: "Conditions et contrôle médical.",
+      },
+      {
+        label: "Ministère du Travail : formalités des organismes de formation",
+        url: "https://travail-emploi.gouv.fr/les-organismes-de-formation-formalites-administratives",
+        detail: "Déclaration d’activité et contenu des conventions.",
+      },
     ],
     reviewedAt: "25 août 2026",
+  },
+  salary: {
+    slug: "salaire-conducteur-de-bus",
+    eyebrow: "Guide salaire",
+    title: "Salaire d’un conducteur de bus ou de car : grille et primes",
+    metaTitle: "Salaire conducteur de bus : grille, débutant et primes",
+    description:
+      "Salaire d’un conducteur de bus ou de car débutant : Smic, grille 2026 du transport routier de voyageurs, ancienneté et primes, sources à l’appui.",
+    summary: [
+      "Pour un débutant, l’Onisep indique entre 1 897 et 2 300 € bruts par mois, hors primes.",
+      "Dans le transport routier de voyageurs, la grille 2026 prévoit à l’embauche de 1 936,02 € bruts (coefficient 137 V) à 2 200,60 € (155 V), pour 151,67 heures par mois.",
+      "À temps plein, le salaire ne peut pas être inférieur au Smic : 1 897,35 € bruts par mois depuis le 1er décembre 2026.",
+    ],
+    sections: [
+      {
+        title: "Combien gagne un conducteur de bus ou de car débutant ?",
+        paragraphs: [
+          "L’Onisep situe le salaire débutant entre 1 897 et 2 300 € bruts par mois, hors primes, avec des écarts selon le lieu d’exercice et le statut.",
+          "Le bas de cette fourchette correspond au Smic. Depuis le 1er décembre 2026, Service Public l’établit à 12,51 € bruts de l’heure, soit 1 897,35 € bruts par mois à 35 heures par semaine (1 501,94 € nets, à titre indicatif). C’est un minimum légal, pas un salaire moyen du métier.",
+        ],
+      },
+      {
+        title: "La grille du transport routier de voyageurs en 2026",
+        paragraphs: [
+          "Dans le transport routier de voyageurs (convention collective des transports routiers, IDCC 16), les minimums des ouvriers, dont les conducteurs, sont fixés par l’avenant n° 120 du 27 novembre 2025. Un arrêté du 7 avril 2026 l’a étendu à toutes les entreprises de ce secteur. Les montants ci-dessous sont bruts, par mois pour 151,67 heures, hors primes, applicables à compter du 1er janvier 2026.",
+        ],
+        table: {
+          caption: "Minimums bruts mensuels pour 151,67 heures, avenant n° 120, par coefficient et ancienneté",
+          headers: ["Coefficient", "À l’embauche", "Après 5 ans", "Après 10 ans"],
+          rows: [
+            ["137 V", "1 936,02 €", "2 052,18 €", "2 090,90 €"],
+            ["140 V", "2 004,41 €", "2 124,67 €", "2 164,76 €"],
+            ["145 V", "2 045,88 €", "2 168,63 €", "2 209,55 €"],
+            ["150 V", "2 095,58 €", "2 221,31 €", "2 263,23 €"],
+            ["155 V", "2 200,60 €", "2 332,64 €", "2 376,65 €"],
+          ],
+        },
+      },
+      {
+        title: "Quel coefficient figurera sur votre contrat ?",
+        paragraphs: [
+          "Le coefficient figure sur le contrat de travail et le bulletin de paie : c’est lui qui détermine votre minimum conventionnel. Les premiers échelons de la grille (110 V à 128 V, 1 884,80 € à l’embauche) sont passés sous le Smic du 1er décembre 2026 ; c’est alors le Smic qui s’applique.",
+          "Pour le conducteur en périodes scolaires, l’accord de branche du 1er décembre 2020 prévoit au minimum le coefficient 137 V. Il passe à 140 V lorsque le conducteur exerce aussi, pendant les périodes scolaires, une activité relevant de ce coefficient.",
+        ],
+      },
+      {
+        title: "Conducteur scolaire : regarder le volume d’heures",
+        paragraphs: [
+          "Le contrat de conducteur en périodes scolaires est à temps partiel. L’accord fixe une durée minimale de 600 heures par période de 12 mois (550 heures sur des véhicules de moins de 10 places), sauf demande écrite du salarié.",
+          "À titre d’illustration, 600 heures au taux 137 V de 12,7647 € représentent environ 7 659 € bruts sur l’année, hors congés payés, primes et heures complémentaires. Il s’agit d’un calcul à partir de la grille, pas d’une rémunération annoncée par un employeur.",
+        ],
+      },
+      {
+        title: "Les primes et compléments à vérifier",
+        bullets: [
+          "Dimanche travaillé : indemnité de 48,85 €, quel que soit le nombre d’heures.",
+          "Jour férié travaillé, hors 1er mai : indemnité de 48,85 €, quel que soit le nombre d’heures.",
+          "Qualification de mécanicien ou d’encaisseur : la grille est majorée de 3 %.",
+          "Ancienneté : la grille la prend en compte à 1, 5, 10, 15, 20, 25 et 30 ans.",
+          "Repas, découchers, amplitude et primes d’entreprise : demandez leur détail écrit, ils dépendent des accords et du poste.",
+        ],
+      },
+      {
+        title: "Réseaux urbains : une autre convention",
+        paragraphs: [
+          "Les réseaux de transport public urbain relèvent d’une convention collective distincte (IDCC 1424). La grille présentée ici ne s’y applique pas : relevez la convention indiquée sur l’offre ou le contrat, puis demandez la grille en vigueur à l’employeur.",
+        ],
+      },
+    ],
+    notice:
+      "Ces montants sont des minimums et des repères bruts, pas une promesse d’embauche ni de rémunération. La grille et le Smic évoluent : vérifiez le texte en vigueur à la date de votre contrat.",
+    sources: [
+      {
+        label: "Onisep : conducteur de bus ou d’autocar",
+        url: "https://www.onisep.fr/ressources/univers-metier/metiers/conducteur-conductrice-de-bus-ou-d-autocar",
+        detail: "Fourchette indicative du salaire débutant.",
+      },
+      {
+        label: "Service Public : Smic",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300",
+        detail: "Montants en vigueur depuis le 1er décembre 2026 (décret n° 2026-1082).",
+      },
+      {
+        label: "Avenant n° 120 du 27 novembre 2025 (texte signé)",
+        url: "https://fntv.fr/uploads/media/695cd23682634_avenant-n-120-ccna-1-du-27-11-2025-nao-trv-annexe-signe.pdf",
+        detail: "Grille des rémunérations conventionnelles des ouvriers du transport de voyageurs.",
+      },
+      {
+        label: "Légifrance : arrêté d’extension du 7 avril 2026",
+        url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053788378",
+        detail: "Extension de l’avenant n° 120 au secteur.",
+      },
+      {
+        label: "Accord du 1er décembre 2020 sur les conducteurs en périodes scolaires",
+        url: "https://www.cftc-transports.com/wp-content/uploads/2022/09/Accord-CPS-TRV.pdf",
+        detail: "Coefficient et durée annuelle minimale.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Quel est le salaire d’un conducteur de bus débutant ?",
+        answer: "L’Onisep indique entre 1 897 et 2 300 € bruts par mois, hors primes. Dans le transport routier de voyageurs, la grille 2026 prévoit par exemple 1 936,02 € à l’embauche au coefficient 137 V, pour 151,67 heures par mois.",
+      },
+      {
+        question: "Combien gagne un conducteur de car scolaire ?",
+        answer: "Il travaille à temps partiel : le contrat garantit au moins 600 heures par an au coefficient 137 V minimum, soit environ 7 659 € bruts pour ce seul plancher, hors congés payés, primes et heures complémentaires.",
+      },
+      {
+        question: "Le travail du dimanche est-il payé en plus ?",
+        answer: "Dans le transport routier de voyageurs, chaque dimanche travaillé ouvre droit à une indemnité de 48,85 €, quel que soit le nombre d’heures, depuis le 1er janvier 2026.",
+      },
+    ],
+    relatedLinks: [
+      {
+        href: "/metier-conducteur-de-car-debouches",
+        label: "Métier et débouchés",
+        description: "Missions, contraintes et environnements avant de choisir un poste.",
+      },
+      {
+        href: "/devenir-conducteur-de-voyageurs",
+        label: "Devenir conducteur",
+        description: "Permis D, qualification, financement et candidature.",
+      },
+      {
+        href: "/reussir-embauche-conducteur-car",
+        label: "Préparer son recrutement",
+        description: "Lire une offre et préparer l’entretien.",
+      },
+    ],
+    reviewedAt: "18 décembre 2026",
+    reviewedAtIso: "2026-12-18",
+    nextReviewAt: "28 février 2027",
   },
 } as const satisfies Record<string, VerifiedGuide>;
 

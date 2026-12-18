@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArticleBody } from "@/components/blog/ArticleBody";
 import { BreadcrumbBar } from "@/components/layout/BreadcrumbBar";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { buttonVariants } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { getArticleBySlug } from "@/lib/articles";
+import { extractFaqEntries } from "@/lib/mdx-faq";
 import { articleGraph, type FaqEntry } from "@/lib/schema";
 import { verifiedGuidesReviewedAtIso, type VerifiedGuide } from "@/lib/verified-guides";
 import { cn } from "@/lib/utils";
@@ -19,6 +22,7 @@ const guideRelations: Record<string, readonly RelatedLink[]> = {
     { href: "/devenir-conducteur-de-voyageurs", label: "Parcours complet", description: "Replacer le financement parmi toutes les étapes du métier." },
   ],
   "metier-conducteur-de-car-debouches": [
+    { href: "/salaire-conducteur-de-bus", label: "Salaire conducteur de bus", description: "Grille 2026, débutant et primes." },
     { href: "/devenir-conducteur-de-voyageurs", label: "Devenir conducteur", description: "Passer de la découverte du métier à un parcours vérifié." },
     { href: "/reconversion-conducteur-voyageurs", label: "Préparer une reconversion", description: "Tester les conditions réelles avant de choisir une formation." },
     { href: "/reussir-embauche-conducteur-car", label: "Préparer le recrutement", description: "Construire une candidature et vérifier le poste proposé." },
@@ -52,19 +56,20 @@ const guideRelations: Record<string, readonly RelatedLink[]> = {
     { href: "/reussir-embauche-conducteur-car", label: "Préparer l’embauche", description: "Contrat, volume horaire et lieu de prise de service." },
   ],
   "reussir-embauche-conducteur-car": [
-    { href: "/journal/reussir-entretien", label: "Réussir l’entretien", description: "Préparer des exemples concrets sur la sécurité et le service." },
+    { href: "/reconversion-conducteur-voyageurs", label: "Préparer une reconversion", description: "Tester les conditions réelles avant de choisir une formation." },
     { href: "/journal/preparer-prise-service-conducteur", label: "Préparer la prise de service", description: "La check-list avant le départ : affectation, véhicule, documents et consignes." },
     { href: "/metier-conducteur-de-car-debouches", label: "Vérifier le poste", description: "Horaires, services et contraintes selon l’employeur." },
   ],
   "certification-formation-conducteur-voyageurs": [
-    { href: "/journal/choisir-formation-conducteur-voyageurs", label: "Choisir une formation", description: "Dix contrôles avant de signer ou payer." },
+    { href: "/financement-formation-conducteur-voyageurs", label: "Financer la formation", description: "CPF, France Travail, employeur et OPCO selon votre statut." },
     { href: "/devenir-conducteur-de-voyageurs", label: "Voir le parcours complet", description: "Permis, qualification, financement et candidature." },
     { href: "/formations/conducteur-voyageurs", label: "Demander le programme", description: "Obtenir les modalités écrites correspondant à votre situation." },
   ],
 };
 
 /** Questions visibles du guide : bloc FAQ dédié, ou sections formulées en questions. */
-function guideFaqEntries(guide: VerifiedGuide): FaqEntry[] {
+function guideFaqEntries(guide: VerifiedGuide, dossier?: string): FaqEntry[] {
+  if (dossier) return extractFaqEntries(dossier);
   if (guide.faqs?.length) {
     return guide.faqs.map((faq) => ({ question: faq.question, answer: faq.answer }));
   }
@@ -78,7 +83,18 @@ function guideFaqEntries(guide: VerifiedGuide): FaqEntry[] {
     .filter((entry) => entry.answer.length > 0);
 }
 
-function GuideJsonLd({ guide }: { guide: VerifiedGuide }) {
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+
+/** Un dossier déclaré mais introuvable doit casser le build plutôt que publier un guide vide. */
+function loadDossier(guide: VerifiedGuide): string | undefined {
+  if (!guide.dossierSlug) return undefined;
+  const article = getArticleBySlug(guide.dossierSlug);
+  if (!article) throw new Error(`Dossier introuvable ou non vérifié : ${guide.dossierSlug}`);
+  return article.content;
+}
+
+function GuideJsonLd({ guide, dossier }: { guide: VerifiedGuide; dossier?: string }) {
   const reviewedAt = guide.reviewedAtIso ?? verifiedGuidesReviewedAtIso;
   return (
     <JsonLd
@@ -87,10 +103,10 @@ function GuideJsonLd({ guide }: { guide: VerifiedGuide }) {
         headline: guide.title,
         description: guide.description,
         datePublished: reviewedAt,
-        dateModified: reviewedAt,
+        dateModified: guide.updatedAtIso ?? reviewedAt,
         section: guide.eyebrow,
         citations: guide.sources.map((source) => source.url),
-        faqs: guideFaqEntries(guide),
+        faqs: guideFaqEntries(guide, dossier),
       })}
     />
   );
@@ -98,9 +114,10 @@ function GuideJsonLd({ guide }: { guide: VerifiedGuide }) {
 
 export function VerifiedGuidePage({ guide }: { guide: VerifiedGuide }) {
   const relatedLinks = guide.relatedLinks ?? guideRelations[guide.slug] ?? [];
+  const dossier = loadDossier(guide);
   return (
     <>
-      <GuideJsonLd guide={guide} />
+      <GuideJsonLd guide={guide} dossier={dossier} />
       <div className="pt-16 md:pt-[72px]">
         <BreadcrumbBar>
           <PageBreadcrumbs
@@ -128,6 +145,11 @@ export function VerifiedGuidePage({ guide }: { guide: VerifiedGuide }) {
                 Sources officielles vérifiées le{" "}
                 <time dateTime={guide.reviewedAtIso ?? verifiedGuidesReviewedAtIso}>{guide.reviewedAt}</time>
               </p>
+              {guide.updatedAtIso ? (
+                <p className="mt-2 text-xs text-white-35">
+                  Page mise à jour le <time dateTime={guide.updatedAtIso}>{formatDate(guide.updatedAtIso)}</time>.
+                </p>
+              ) : null}
               {guide.nextReviewAt ? (
                 <p className="mt-2 text-xs text-white-35">
                   Prochaine relecture réglementaire prévue au plus tard le {guide.nextReviewAt}.
@@ -156,7 +178,8 @@ export function VerifiedGuidePage({ guide }: { guide: VerifiedGuide }) {
 
         <section className="section-shell pb-16 md:pb-24">
           <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
-            <article className="article-prose max-w-none">
+            <article className="article-prose min-w-0 max-w-none">
+              {dossier ? <ArticleBody content={dossier} /> : null}
               {guide.sections.map((section) => (
                 <section key={section.title}>
                   <h2>{section.title}</h2>

@@ -54,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const guideRoutes: MetadataRoute.Sitemap = guides.map((guide) => ({
     url: `${siteUrl}/${guide.slug}`,
-    lastModified: guide.reviewedAtIso,
+    lastModified: guide.updatedAtIso ?? guide.reviewedAtIso,
     changeFrequency: "monthly",
     priority: guide.slug === "devenir-conducteur-de-voyageurs" ? 0.9 : 0.7,
   }));
