@@ -6,7 +6,7 @@ Site public du label transport Compagnon de la Route, porté par BOAZ, pour pré
 
 ## Stack
 
-- Next.js 16.3.2, App Router, React 19, TypeScript strict
+- Next.js 16.5.3, App Router, React 19, TypeScript strict
 - Tailwind CSS 4 et Framer Motion
 - Playwright pour les parcours critiques
 - Déploiement non défini dans le dépôt
